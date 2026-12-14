@@ -1,0 +1,8 @@
+{
+  "name": "Scholarly — Student Attendance & Class Manager",
+  "description": "Smart teacher workspace to register students, take daily attendance, and automatically generate analytics, reports, and class announcements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
