@@ -1,11 +1,1 @@
-import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Noto_Sans_Bengali, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const bengali = Noto_Sans_Bengali({ subsets: ["bengali"], weight: ["400","500","600","700"], variable: "--font-bengali", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-export const metadata: Metadata = { title: "Scholarly — K1 Academy", description: "Student Attendance & Class Manager" };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#062825" };
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<html lang="en" className={`${jakarta.variable} ${bengali.variable} ${mono.variable}`} suppressHydrationWarning><body>{children}</body></html>);
-}
+export default function L({children}:{children:React.ReactNode}){return <html lang="bn"><head><title>K1 Academy — Scholarly</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet"/></head><body style={{margin:0}}>{children}</body></html>}
