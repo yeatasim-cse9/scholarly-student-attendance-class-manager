@@ -10,7 +10,7 @@ d.collection("settings").findOne({_id:"main" as any}),
 admin?d.collection("users").find({},{projection:{passwordHash:0}}).sort({createdAt:1}).toArray():Promise.resolve([]),
 admin?d.collection("audit_logs").find().sort({createdAt:-1}).limit(200).toArray():Promise.resolve([]),
 admin?d.collection("error_logs").find().sort({createdAt:-1}).limit(50).toArray():Promise.resolve([])]);
-return NextResponse.json({me,students,attendance,announcements,settings:settings||{schoolName:"Scholarly",holidays:[],academicYear:""},users,audit:auditLogs,errors})}
+return NextResponse.json({me,students,attendance,announcements,settings:settings||{schoolName:"K1 Academy",holidays:[],academicYear:""},users,audit:auditLogs,errors})}
 catch(e:any){await logError("data_get",e);return err("Server error",500)}}
 export async function POST(r:Request){const me=await user();if(!me)return err("login",401);
 const b=await r.json();const d=await db();const adminOnly=["settings","createUser","deleteUser","toggleUser"];

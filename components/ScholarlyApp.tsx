@@ -149,7 +149,7 @@ export default function ScholarlyApp({ children }: { children: ReactNode }) {
         <div className="maincol">
           <header className="topbar"><div className="topbar-inner">
             <span className="mtop" style={{ display: "flex" }}>
-              <b>K1 Academy</b><span className="pill">Scholarly</span>
+              <b>K1 Academy</b>
             </span>
           </div></header>
           <main><div className="wrap"><Skeleton /></div></main>

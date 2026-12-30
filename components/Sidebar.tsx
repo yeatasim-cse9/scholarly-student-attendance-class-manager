@@ -13,7 +13,7 @@ export default function Sidebar({ me, admin, lang, path, schoolName, drawer, onC
     <aside className={"sidebar" + (drawer ? " drawer" : "")} aria-label="Primary">
       <div className="brand">
         <span className="ic"><Ic n="cap" s={22} /></span>
-        <div className="brandText"><b>{schoolName}</b><span>Scholarly</span></div>
+        <div className="brandText"><b>{schoolName}</b><span>Attendance Manager</span></div>
         {drawer && (
           <button type="button" className="iconbtn drawerClose" aria-label="Close menu" onClick={onClose}>
             <Ic n="x" s={19} />

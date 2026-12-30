@@ -4,8 +4,8 @@ import "./globals.css";
 import ScholarlyApp from "@/components/ScholarlyApp";
 
 export const metadata: Metadata = {
-  title: "K1 Academy — Scholarly",
-  description: "Scholarly student attendance & class manager for K1 Academy",
+  title: "K1 Academy",
+  description: "Student attendance & class manager for K1 Academy",
 };
 export const viewport: Viewport = {
   width: "device-width",

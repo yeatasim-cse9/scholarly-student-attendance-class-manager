@@ -13,7 +13,7 @@ export default function Footer({ admin, lang, schoolName }: {
       <div className="footer-left">
         <span className="footer-school">{schoolName}</span>
         <span className="footer-sep" aria-hidden="true">·</span>
-        <span>© {new Date().getFullYear()} Scholarly</span>
+        <span>© {new Date().getFullYear()}</span>
         <span className="footer-version">v{VERSION}</span>
       </div>
       <div className="footer-right">

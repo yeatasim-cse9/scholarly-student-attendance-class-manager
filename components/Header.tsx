@@ -30,7 +30,6 @@ export default function Header({ path, lang, dark, onToggleDark, q, setQ, highPr
         <span className="mtop">
           <span className="cap"><Ic n="cap" s={24} /></span>
           <b>{schoolName}</b>
-          <span className="pill">Scholarly</span>
         </span>
         <span className="sp" />
         {searchable && (

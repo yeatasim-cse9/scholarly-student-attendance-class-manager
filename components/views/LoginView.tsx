@@ -47,7 +47,7 @@ export default function LoginView({ lang, setLang, onSuccess }: {
   return (
     <div className="loginWrap">
       <div className="ltop">
-        <span className="lchip"><span className="dot" />SCHOLARLY</span>
+        <span className="lchip"><span className="dot" />K1 ACADEMY</span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 14 }}>
           <span className="langToggle" role="group" aria-label="Language">
             <button type="button" className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>
@@ -61,7 +61,7 @@ export default function LoginView({ lang, setLang, onSuccess }: {
         <div className="login anim">
           <div className="badge"><Ic n="cap" s={28} w={1.6} /></div>
           <h1>K1 Academy</h1>
-          <span className="tag">SCHOLARLY ATTENDANCE PORTAL</span>
+          <span className="tag">ATTENDANCE PORTAL</span>
           <h2>{t(lang, "teacherSignIn")}</h2>
           <p className="sub">{t(lang, "loginSub")}</p>
           {err && <p role="alert" className="err">{err}</p>}
@@ -114,7 +114,7 @@ export default function LoginView({ lang, setLang, onSuccess }: {
         </div>
       </div>
       <div className="lfoot">
-        © {new Date().getFullYear()} Scholarly. All rights reserved. Secure SSL Encryption
+        © {new Date().getFullYear()} K1 Academy. All rights reserved. Secure SSL Encryption
       </div>
     </div>
   );
