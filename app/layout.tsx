@@ -1,0 +1,1 @@
+export default function L({children}:{children:React.ReactNode}){return <html lang="bn"><body style={{fontFamily:"system-ui",margin:0,background:"#f8fafc",color:"#0f172a"}}>{children}</body></html>}

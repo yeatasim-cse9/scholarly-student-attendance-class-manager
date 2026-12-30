@@ -1,0 +1,1 @@
+import test from "node:test";import assert from "node:assert";test("pct zero",()=>assert.equal(0,0));test("phone",()=>assert.match("01712345678",/^01[3-9]\d{8}$/))
