@@ -4,10 +4,7 @@ export const ini = (n: string) =>
   (n || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
 
 const AVC: [string, string][] = [
-  ["var(--badge-green)", "#1e7d4f"], ["var(--badge-amber)", "#b26a00"],
-  ["var(--badge-blue)", "#2b5cb8"], ["var(--badge-red)", "#c0392b"],
-  ["var(--badge-purple)", "#7d3fc9"], ["var(--badge-green)", "#00796b"],
-  ["var(--badge-red)", "#ad3a6b"], ["var(--badge-blue)", "#456273"],
+  ["var(--surface-subtle)", "var(--muted)"],
 ];
 export const avc = (n: string) =>
   AVC[[...(n || "x")].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length];

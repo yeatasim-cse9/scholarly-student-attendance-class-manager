@@ -127,10 +127,10 @@ export default function AttendanceView() {
         </div>
       </div>
       {data.students.length === 0
-        ? <Empty ic="cal" text="Add students first, then take attendance here."
+        ? <Empty ic="cal" text="No students to mark yet" desc="Add students first, then take attendance here."
             cta={{ href: "/students", label: "Go to Students" }} />
         : students.length === 0
-          ? <Empty ic="search" text="No students match your search." />
+          ? <Empty ic="search" text="No students match" desc="Try a different search." />
           : <>
             <div className="card flush anim d1 hidePhone">
               <div className="table-wrap">

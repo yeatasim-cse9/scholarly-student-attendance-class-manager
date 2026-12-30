@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useApp } from "../AppContext";
 import Ic from "../Icons";
-import { SearchBar } from "../ui";
+import { Empty, SearchBar } from "../ui";
 
 const FAQS: [string, string, string][] = [
   ["How do I take daily attendance?",
@@ -70,7 +70,7 @@ export default function HelpView() {
           </div>
           <div style={{ marginTop: 6 }}>
             {faqs.length === 0
-              ? <p className="muted" style={{ marginTop: 14 }}>No matching questions.</p>
+              ? <Empty bare ic="search" text="No matching questions" desc="Try a different search term." />
               : faqs.map(([title, body, tag]) => (
                 <details key={title}>
                   <summary>{title}

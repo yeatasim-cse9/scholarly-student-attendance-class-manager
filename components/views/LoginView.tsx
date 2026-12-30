@@ -59,7 +59,7 @@ export default function LoginView({ lang, setLang, onSuccess }: {
       </div>
       <div className="lmid">
         <div className="login anim">
-          <div className="badge"><Ic n="cap" s={40} w={1.5} /></div>
+          <div className="badge"><Ic n="cap" s={28} w={1.6} /></div>
           <h1>K1 Academy</h1>
           <span className="tag">SCHOLARLY ATTENDANCE PORTAL</span>
           <h2>{t(lang, "teacherSignIn")}</h2>
@@ -108,8 +108,8 @@ export default function LoginView({ lang, setLang, onSuccess }: {
               {busy ? "Signing in…" : t(lang, "loginBtn")}<Ic n="chev" s={18} />
             </button>
           </form>
-          <p className="muted" style={{ marginTop: 20, borderTop: "1px solid #e6efec", paddingTop: 16 }}>
-            {t(lang, "academicYear")} &nbsp;•&nbsp; K1 Academy &nbsp;•&nbsp; {t(lang, "welcome")}
+          <p className="muted" style={{ marginTop: 20, borderTop: "1px solid #e6ece9", paddingTop: 16 }}>
+            {t(lang, "academicYear")} &nbsp;•&nbsp; K1 Academy
           </p>
         </div>
       </div>

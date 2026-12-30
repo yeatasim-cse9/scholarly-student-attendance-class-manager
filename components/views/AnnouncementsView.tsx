@@ -78,7 +78,7 @@ export default function AnnouncementsView() {
         ))}
       </div>
       {list.length === 0
-        ? <Empty ic="mega" text="No announcements here yet — publish the first notice below." />
+        ? <Empty ic="mega" text="No announcements yet" desc="Publish the first notice using the form below." />
         : (
           <div className="gridA" style={{ marginTop: 6 }}>
             {list.map((a, i) => (

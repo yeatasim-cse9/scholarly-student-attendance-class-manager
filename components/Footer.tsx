@@ -3,7 +3,7 @@ import Link from "next/link";
 import { t } from "./utils";
 import type { Lang } from "./types";
 
-export const VERSION = "8.0.0";
+export const VERSION = "9.0.0";
 
 export default function Footer({ admin, lang, schoolName }: {
   admin: boolean; lang: Lang; schoolName: string;

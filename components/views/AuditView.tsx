@@ -50,18 +50,18 @@ export default function AuditView() {
       </div>
       <div className="grid">
         <Stat lab="Total Logged Events" val={audit.length} small="Recent 200 shown"
-          ic="trend" bg="var(--badge-green)" fg="#15803d" col="#10b981" />
+          ic="trend" />
         <Stat lab="Attendance Edits"
           val={audit.filter((a) => a.action.includes("attendance")).length}
           small="Attendance actions"
-          ic="cal" bg="var(--badge-blue)" fg="#0284c7" col="#0284c7" cls="d1" />
+          ic="cal" cls="d1" />
         <Stat lab="Login Events" val={audit.filter((a) => a.action.includes("login")).length}
           small="Sign-ins"
-          ic="out" bg="var(--badge-purple)" fg="#9333ea" col="#9333ea" cls="d2" />
+          ic="out" cls="d2" />
         <Stat lab="Admin Changes"
           val={audit.filter((a) => /user|settings|password|backup/.test(a.action)).length}
           small="System updates"
-          ic="users" bg="var(--badge-amber)" fg="#d97706" col="#f59e0b" cls="d3" />
+          ic="users" cls="d3" />
       </div>
       <div className="belowLgSearch">
         <SearchBar value={q} onChange={setQ} label="Search audit log"
@@ -74,7 +74,7 @@ export default function AuditView() {
         ))}
       </div>
       {list.length === 0
-        ? <Empty ic="list" text="No audit events here yet." />
+        ? <Empty ic="list" text="No audit events yet" desc="Sign-ins and changes will be recorded here." />
         : <>
           <div className="card flush anim hidePhone">
             <div className="table-wrap">

@@ -12,6 +12,7 @@ export default function Header({ path, lang, dark, onToggleDark, q, setQ, highPr
   collapsed: boolean; onToggleCollapse: () => void; onOpenDrawer: () => void; schoolName: string;
 }) {
   const c = crumbFor(path);
+  const searchable = ["/students", "/attendance", "/audit"].includes(path);
   const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   return (
     <header className="topbar">
@@ -32,11 +33,13 @@ export default function Header({ path, lang, dark, onToggleDark, q, setQ, highPr
           <span className="pill">Scholarly</span>
         </span>
         <span className="sp" />
-        <span className="search">
-          <Ic n="search" s={16} />
-          <input aria-label="Search" value={q} onChange={(e) => setQ(e.target.value)}
-            placeholder={t(lang, "search")} />
-        </span>
+        {searchable && (
+          <span className="search">
+            <Ic n="search" s={16} />
+            <input aria-label="Search" value={q} onChange={(e) => setQ(e.target.value)}
+              placeholder={t(lang, "search")} />
+          </span>
+        )}
         <span className="datechip"><Ic n="cal" s={15} />{t(lang, "today")}: {today}</span>
         <button type="button" className="iconbtn" onClick={onToggleDark}
           aria-label={t(lang, dark ? "lightMode" : "darkMode")}

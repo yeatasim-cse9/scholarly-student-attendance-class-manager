@@ -167,7 +167,7 @@ export default function SettingsView() {
               <h2>Backup / Restore</h2>
               <p className="sub">JSON backup of all students, attendance, and announcements</p>
               <p style={{ marginTop: 14 }}>
-                <a href="/api/backup" className="btn">
+                <a href="/api/backup" className="btn btn-ghost">
                   <Ic n="down" s={15} />Download backup (JSON)
                 </a>
               </p>

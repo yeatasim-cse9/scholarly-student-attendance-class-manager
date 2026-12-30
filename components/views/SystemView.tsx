@@ -68,13 +68,13 @@ export default function SystemView() {
         <Stat lab="API Response"
           val={health?.responseMs != null ? health.responseMs + "ms" : "—"}
           small={slow ? "Slow — over 1000ms" : "Health endpoint latency"}
-          ic="trend" bg="var(--badge-green)" fg="#15803d" col="#10b981" />
+          ic="trend" />
         <Stat lab="Database" val={health?.db || "—"} small="MongoDB Atlas"
-          ic="db" bg="var(--badge-blue)" fg="#0284c7" col="#0284c7" cls="d1" />
+          ic="db" cls="d1" />
         <Stat lab="Uptime"
           val={health?.uptimeSec != null ? Math.floor(health.uptimeSec / 60) + " min" : "—"}
           small="Server process uptime"
-          ic="clock" bg="var(--badge-purple)" fg="#9333ea" col="#9333ea" cls="d2" />
+          ic="clock" cls="d2" />
       </div>
       <div className="grid3">
         <div className="card anim">

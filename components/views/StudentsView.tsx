@@ -85,13 +85,13 @@ export default function StudentsView() {
       </div>
       <div className="grid hidePhone">
         <Stat lab="Total Students" val={data.students.length} small="Enrolled roster"
-          ic="users" bg="var(--badge-green)" fg="#15803d" col="#10b981" />
+          ic="users" />
         <Stat lab="Active Attendance" val={pct(present + late, rec.length)} small="All records"
-          ic="cal" bg="var(--badge-blue)" fg="#0284c7" col="#0284c7" cls="d1" />
+          ic="cal" cls="d1" />
         <Stat lab="Present Today" val={`${todayCount} / ${data.students.length}`} small="Today"
-          ic="check" bg="var(--badge-green)" fg="#15803d" col="#10b981" cls="d2" />
+          ic="check" cls="d2" />
         <Stat lab="Classes" val={classes.length} small={classes.join(", ") || "—"}
-          ic="cap" bg="var(--badge-amber)" fg="#d97706" col="#f59e0b" cls="d3" />
+          ic="cap" cls="d3" />
       </div>
       <div className="belowLgSearch">
         <SearchBar value={q} onChange={setQ} label="Search students"
@@ -108,9 +108,8 @@ export default function StudentsView() {
         ))}
       </div>
       {students.length === 0
-        ? <Empty ic="users" text={q || cls !== "All"
-            ? "No students match your search."
-            : "No students yet — add the first student below."} />
+        ? <Empty ic="users" text={q || cls !== "All" ? "No students match" : "No students yet"}
+            desc={q || cls !== "All" ? "Try a different search or class filter." : "Add the first student using the form below."} />
         : <>
           <div className="card flush anim hidePhone">
             <div className="table-wrap">

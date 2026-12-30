@@ -105,25 +105,25 @@ export default function UsersView() {
       </div>
       <div className="grid">
         <Stat lab="Total Staff" val={data.users.length} small="All accounts"
-          ic="users" bg="var(--badge-green)" fg="#15803d" col="#10b981" />
+          ic="users" />
         <Stat lab="Teachers" val={teachers}
           small={<span className="up">
             {data.users.length ? Math.round((teachers / data.users.length) * 100) : 0}% of staff
           </span>}
-          ic="cap" bg="var(--badge-blue)" fg="#0284c7" col="#0284c7" cls="d1" />
+          ic="cap" cls="d1" />
         <Stat lab="Administrators" val={data.users.filter((u) => u.role === "admin").length}
           small={<span className="pill purple" style={{ fontSize: 11 }}>System Admins</span>}
-          ic="shield" bg="var(--badge-purple)" fg="#9333ea" col="#9333ea" cls="d2" />
+          ic="shield" cls="d2" />
         <Stat lab="Active Now" val={data.users.filter((u) => u.active !== false).length}
           small="Enabled accounts"
-          ic="check" bg="var(--badge-amber)" fg="#d97706" col="#f59e0b" cls="d3" />
+          ic="check" cls="d3" />
       </div>
       <div className="belowLgSearch">
         <SearchBar value={q} onChange={setQ} label="Search users"
           placeholder="Search staff by name, email, role…" />
       </div>
       {users.length === 0
-        ? <Empty ic="users" text="No users match your search." />
+        ? <Empty ic="users" text="No users match" desc="Try a different search." />
         : <>
           <div className="card flush anim hidePhone" style={{ marginTop: 16 }}>
             <div className="table-wrap">

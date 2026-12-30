@@ -80,19 +80,20 @@ export default function ReportsView() {
         </div>
       </div>
       {data.attendance.length === 0
-        ? <Empty ic="chart" text="No attendance records yet — take attendance to see reports."
-            cta={{ href: "/attendance", label: "Take Attendance" }} />
+        ? <Empty ic="chart" text="No attendance records yet"
+            desc="Take attendance to see trends, class breakdowns, and exports here."
+            cta={{ href: "/attendance", label: "Mark Attendance" }} />
         : <>
           <div className="grid3">
             <Stat lab="Present Attendance" val={pct(present, rec.length)}
               small={`${present} records present`}
-              ic="check" bg="var(--badge-green)" fg="#15803d" col="#10b981" />
+              ic="check" />
             <Stat lab="Late Arrivals" val={pct(late, rec.length)}
               small={`${late} late records`}
-              ic="clock" bg="var(--badge-amber)" fg="#d97706" col="#f59e0b" cls="d1" />
+              ic="clock" cls="d1" />
             <Stat lab="Absent Rate" val={pct(absent, rec.length)}
               small={`${absent} absent records`}
-              ic="alert" bg="var(--badge-red)" fg="#e11d48" col="#f43f5e" cls="d2" />
+              ic="alert" cls="d2" />
           </div>
           <div className="card anim">
             <div className="row">
@@ -103,7 +104,7 @@ export default function ReportsView() {
               <span className="pill present"><span className="sdot" />Attendance Rate</span>
             </div>
             {classes.length === 0
-              ? <p className="muted" style={{ marginTop: 14 }}>No class data yet.</p>
+              ? <Empty bare ic="chart" text="No class data yet" desc="Class breakdowns appear once students and attendance exist." />
               : (
                 <div style={{
                   display: "flex", alignItems: "flex-end", gap: 20, height: 205,
@@ -126,9 +127,9 @@ export default function ReportsView() {
                         }}>
                           <div style={{
                             width: 40, height: Math.max(4, p * 1.3),
-                            background: "linear-gradient(180deg,#10b981,#059669)",
+                            background: "var(--green)",
                             borderRadius: "7px 7px 0 0",
-                            transition: "height 1s cubic-bezier(.22,1,.36,1)",
+                            transition: "height .6s cubic-bezier(.2,0,0,1)",
                           }} />
                         </div>
                         <div className="muted" style={{ marginTop: 8 }}>{c}</div>

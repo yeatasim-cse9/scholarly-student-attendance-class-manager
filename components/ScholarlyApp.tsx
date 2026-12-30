@@ -78,7 +78,7 @@ export default function ScholarlyApp({ children }: { children: ReactNode }) {
   }, [toast]);
 
   useEffect(() => { load(); }, [load]);
-  useEffect(() => { setDrawer(false); }, [path]);
+  useEffect(() => { setDrawer(false); setQ(""); }, [path]);
 
   /* drawer: Escape close + body scroll lock */
   useEffect(() => {

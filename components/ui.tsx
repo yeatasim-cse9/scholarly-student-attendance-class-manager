@@ -14,27 +14,36 @@ export function Avatar({ n, s = 40 }: { n: string; s?: number }) {
   );
 }
 
-export function Stat({ lab, val, small, ic, bg, fg, col, cls = "" }: {
-  lab: string; val: ReactNode; small: ReactNode; ic: string; bg: string; fg: string; col: string; cls?: string;
+export function Stat({ lab, val, small, ic, cls = "" }: {
+  lab: string; val: ReactNode; small: ReactNode; ic: string;
+  /* legacy rainbow props accepted but ignored — KPI cards are uniform in v9 */
+  bg?: string; fg?: string; col?: string; cls?: string;
 }) {
   return (
-    <div className={"stat anim " + cls} style={{ borderTopColor: col }}>
+    <div className={"stat anim " + cls}>
       <span className="lab">{lab}</span>
       <b>{val}</b>
       <small>{small}</small>
-      <span className="ic" style={{ background: bg, color: fg }}><Ic n={ic} s={21} /></span>
+      <span className="ic"><Ic n={ic} s={18} /></span>
     </div>
   );
 }
 
-export function Empty({ ic, text, cta }: { ic: string; text: string; cta?: { href: string; label: string } }) {
-  return (
-    <div className="card empty anim">
-      <div className="big"><Ic n={ic} s={42} w={1.4} /></div>
-      <div>{text}</div>
-      {cta && <Link href={cta.href} className="btn">{cta.label}</Link>}
-    </div>
+export function Empty({ ic, text, desc, cta, bare }: {
+  ic: string; text: string; desc?: string;
+  cta?: { href: string; label: string }; bare?: boolean;
+}) {
+  const inner = (
+    <>
+      <div className="big"><Ic n={ic} s={20} w={1.6} /></div>
+      <h3>{text}</h3>
+      {desc && <p>{desc}</p>}
+      {cta && <Link href={cta.href} className="btn btn-ghost btn-sm">{cta.label}</Link>}
+    </>
   );
+  return bare
+    ? <div className="empty bare anim">{inner}</div>
+    : <div className="card empty anim">{inner}</div>;
 }
 
 export function SearchBar({ value, onChange, label, placeholder }: {
